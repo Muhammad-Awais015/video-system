@@ -139,3 +139,10 @@ video-system/
 - The chatbot/agent is only the brain behind the front end: everything the user sees and chooses happens on the front end; the agent reads the choice, does the research/scripting/generation behind it, and shows progress and output back on the front end.
 - The agent MUST update `STATE.json` after every step (stage, script + status, titles/tags, `generation_step_done`, `generation_step_next`, output paths) and MUST set the stage to `done` when the package completes, so the Continue panel disappears and never shows for a finished package.
 - Known limitation: an uploaded product photo cannot be restored from saved state; the front end shows the saved photo name and asks the user to re-upload it when continuing.
+
+## Upgrade — studio tools for ad generation (2027-01-01)
+Ad generation upgraded with a verified studio-tools stack: hyperframes,
+remotion, ffmpeg, moviepy, manim for rendering; blender mcp, three.js/
+react-three-fiber, postprocessing, theatre.js, gsap, rapier for 3D,
+physics and cinematic shots; tone.js for coded sound. Full list with
+licences and when-to-use: `project/video-system-copy-edit/STUDIO_TOOLS.md`.
