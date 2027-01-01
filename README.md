@@ -1,8 +1,5 @@
 # Video System — Product Ads
 
-**Scope: this system produces ad packages only. It does not build
-websites.**
-
 Video System is a complete, agent-run production system for product and
 app advertising. Given one product — its photos, features and offer — it
 researches the product and comparable ads, writes and storyboards the
