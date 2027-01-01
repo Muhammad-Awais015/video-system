@@ -1,4 +1,4 @@
-# Video System — Product Ads & Explainer Films
+# Video System — Product Ads
 
 One product in, a full ad package out. Video System is a complete,
 agent-run production system: a polished web front end for collecting the
