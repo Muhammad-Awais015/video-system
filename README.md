@@ -1,13 +1,25 @@
 # Video System — Product Ads
 
-One product in, a full ad package out. Video System is a complete,
-agent-run production system: a polished web front end for collecting the
-product, script and reference material, plus the project "brain"
-(research, scripting, storyboard, motion-design and rendering rules)
-that an AI agent with a computer uses to produce the finished ad.
+**Scope: this system produces ad packages only. It does not build
+websites.**
 
-This is the fresh distribution: History starts empty, and every ad you
-create is added to it as production completes.
+Video System is a complete, agent-run production system for product and
+app advertising. Given one product — its photos, features and offer — it
+researches the product and comparable ads, writes and storyboards the
+script, produces the ad film with motion graphics, 3D and sound, and
+delivers a complete, ready-to-publish package: the ad video in platform
+cuts, GIFs, thumbnail, headlines, caption and hashtags, call-to-action
+text, audience and platform specifications.
+
+A polished front end collects the product, script and reference material
+(Manual, Script and Reference modes, with Continue / New Package resume);
+the project "brain" — research, scripting, storyboard, motion-design and
+rendering rules — is what an AI agent with a computer follows to produce
+the finished package. Generation runs behind the front end; progress and
+deliverables appear on it as each step completes.
+
+This is the fresh distribution: History starts empty, and every ad
+package you create is added to it as production completes.
 
 ## How it runs
 
