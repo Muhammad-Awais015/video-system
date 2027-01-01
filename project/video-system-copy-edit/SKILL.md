@@ -433,3 +433,12 @@ disclosure), verified complete before delivery.
 - Delivery check: file existing is not delivery - verify it plays,
   audio levels, captions, and package completeness before claiming
   done. If a link/file cannot be verified, say so plainly.
+
+## Studio tools stack (2027-01-01, @codewithnishant reel)
+18 tools shown on screen (caption claims 20; 2 unnamed). Full verified
+list, licences and when-to-use: STUDIO_TOOLS.md. Ads-relevant: hyperframes
+(Apache-2.0, HTML→MP4), remotion (licence-checked), ffmpeg, blender mcp
+(GPL-3.0), manim, moviepy, tone.js for coded sound, three.js/R3F +
+postprocessing + theatre.js/GSAP + rapier for 3D/physics shots.
+LYGIA is noncommercial — reference only for client work. Model alone is
+not enough: agent + specialised tools, first draft then hand polish.
