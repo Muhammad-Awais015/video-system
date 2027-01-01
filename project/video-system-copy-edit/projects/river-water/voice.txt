@@ -1,0 +1,7 @@
+file '/home/hatch/workspace/video-system/projects/river-water/audio/scene-01.mp3'
+file '/home/hatch/workspace/video-system/projects/river-water/audio/scene-02.mp3'
+file '/home/hatch/workspace/video-system/projects/river-water/audio/scene-03.mp3'
+file '/home/hatch/workspace/video-system/projects/river-water/audio/scene-04.mp3'
+file '/home/hatch/workspace/video-system/projects/river-water/audio/scene-05.mp3'
+file '/home/hatch/workspace/video-system/projects/river-water/audio/scene-06.mp3'
+file '/home/hatch/workspace/video-system/projects/river-water/audio/scene-07.mp3'

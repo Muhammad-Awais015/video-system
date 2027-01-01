@@ -1,0 +1,11 @@
+{
+  "product": {"name": "Coca-Cola", "flavour": "Original Taste", "packaging": "glass contour bottle", "size": "330ml approx", "photos": ["user supplied front bottle image"]},
+  "brand_assets": {"logo": "white Spencerian script on red label", "label_design": "red label, Coca-Cola, ORIGINAL TASTE", "colours": ["Coca-Cola red", "white", "dark cola brown/black"], "font": "script logo", "tagline": "Taste the Feeling"},
+  "goal": {"viewer_action": "remember and buy", "offer": "none, brand refreshment ad"},
+  "audience": {"who": "young people and families", "city_country": "Pakistan / general", "language": "English text, no voiceover"},
+  "platform": {"where": "Instagram Reel / TikTok", "format": "9:16", "duration_seconds": 12},
+  "style": {"reference_ads": ["Mpho Vukea product commercial tutorial", "Coca-Cola condensation/ice red backdrop ads"], "liked": "cinematic dark red, ice, droplets, macro, hero shot", "not_wanted": "basic flat toy look"},
+  "message_one_line": "Ice-cold Coca-Cola refreshment",
+  "voice_text_music": {"voiceover_or_text_only": "text only", "language": "English", "music_mood": "energetic fresh", "if_user_has_none": "system makes suitable original music with fizz"},
+  "use": "test example only, not posting"
+}

@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 720
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Keyword,Arial,64,&H00FFFF,&HFFFFFF,&H000000,&H000000,-1,0,0,0,100,100,0,0,1,3,0,8,10,10,280,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:15.35,Keyword,,0,0,0,,100x
+Dialogue: 0,0:00:15.35,0:00:21.13,Keyword,,0,0,0,,Just drop it.
+Dialogue: 0,0:00:21.13,0:00:31.36,Keyword,,0,0,0,,Blast it up.
+Dialogue: 0,0:00:31.36,0:00:37.23,Keyword,,0,0,0,,Guide rods.
+Dialogue: 0,0:00:37.23,0:00:45.66,Keyword,,0,0,0,,A car engine.
+Dialogue: 0,0:00:45.66,0:00:57.51,Keyword,,0,0,0,,No spark.
+Dialogue: 0,0:00:57.51,0:01:10.59,Keyword,,0,0,0,,THE DIESEL PILE HAMMER

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Maker — 85 sec explainer videos</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+    </div>
+    <div>
+      <h1>Video Maker</h1>
+      <p class="sub">One title in &rarr; one 85-second 3D explainer video out. No terminal needed.</p>
+    </div>
+  </header>
+
+  <!-- Step progress -->
+  <ol class="stepper" id="stepper">
+    <li class="step active" data-step="research">
+      <span class="step-dot">1</span>
+      <span class="step-label">Research</span>
+      <span class="step-note">Find the problem &rarr; fix chain</span>
+    </li>
+    <li class="step" data-step="script">
+      <span class="step-dot">2</span>
+      <span class="step-label">Script</span>
+      <span class="step-note">7 scenes, ~85 seconds</span>
+    </li>
+    <li class="step" data-step="plan">
+      <span class="step-dot">3</span>
+      <span class="step-label">Plan</span>
+      <span class="step-note">Format, what shows, real reference, 8 look steps</span>
+    </li>
+    <li class="step" data-step="video">
+      <span class="step-dot">4</span>
+      <span class="step-label">Make video</span>
+      <span class="step-note">Voice, Blender, render, combine</span>
+    </li>
+  </ol>
+
+  <section class="card">
+    <label for="title">Video title</label>
+    <div class="title-row">
+      <input id="title" placeholder="e.g. Diesel Pile Hammer" value="Diesel Pile Hammer" autocomplete="off">
+      <button id="btn-research" class="btn-primary">Research</button>
+    </div>
+    <div class="row">
+      <button id="btn-script" class="btn-secondary" disabled>Make script</button>
+      <button id="btn-plan" class="btn-secondary" disabled>Make plan</button>
+      <button id="btn-video" class="btn-secondary" disabled>Make video</button>
+      <button id="btn-reset" class="btn-ghost" type="button">Start over</button>
+    </div>
+    <p id="status" class="status" role="status">Step 1: type a title and click Research.</p>
+    <div id="error-box" class="error-box" hidden>
+      <div class="error-head">
+        <span class="error-title">Something went wrong</span>
+        <button id="btn-copy-log" class="btn-ghost btn-small" type="button">Copy log</button>
+      </div>
+      <p id="error-msg" class="error-msg"></p>
+      <pre id="error-log" class="log" hidden></pre>
+    </div>
+  </section>
+
+  <section class="card" id="research-card" hidden>
+    <h2>Research <span class="tag">check the chain before the script</span></h2>
+    <p class="basic-problem"><span class="field-label">Basic problem</span><span id="basic-problem"></span></p>
+    <ol class="chain" id="chain"></ol>
+    <div id="facts-wrap" hidden>
+      <p><span class="field-label">Facts</span></p>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </section>
+
+  <section class="card" id="script-card" hidden>
+    <h2>Script <span class="tag" id="script-meta"></span></h2>
+    <div id="scenes" class="scenes"></div>
+  </section>
+
+  <section class="card" id="plan-card" hidden>
+    <h2>Plan <span class="tag" id="plan-meta"></span></h2>
+    <p class="status" id="plan-format"></p>
+    <p class="status">Check the real-world reference for each scene first — shape, colour, proportions. Visual guidance only, never download a 3D model.</p>
+    <div id="plan-scenes" class="scenes"></div>
+  </section>
+
+  <section class="card" id="video-card" hidden>
+    <h2>Final video</h2>
+    <div id="player-wrap" hidden>
+      <video id="player" controls preload="metadata"></video>
+      <p><a id="download" class="btn-primary btn-link" href="#" download>Download final video</a></p>
+    </div>
+    <p id="video-status" class="status">Waiting to start&hellip;</p>
+    <div class="progress" id="progress-wrap" hidden>
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <details class="log-details" open>
+      <summary>Live log</summary>
+      <pre id="log" class="log">No log yet.</pre>
+    </details>
+  </section>
+</main>
+<script>
+let slug = "";
+let pollTimer = null;
+const $ = id => document.getElementById(id);
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function setStep(name) {
+  document.querySelectorAll("#stepper .step").forEach(el => {
+    const order = ["research", "script", "plan", "video"];
+    const mine = order.indexOf(el.dataset.step);
+    const current = order.indexOf(name);
+    el.classList.toggle("active", el.dataset.step === name);
+    el.classList.toggle("done", mine < current);
+  });
+}
+
+function setBusy(btn, busy, label) {
+  btn.disabled = busy;
+  if (label) btn.dataset.label = btn.dataset.label || btn.textContent;
+  if (busy) btn.textContent = label || "Working…";
+  else if (btn.dataset.label) btn.textContent = btn.dataset.label;
+}
+
+function showError(message, logText) {
+  $("error-box").hidden = false;
+  $("error-msg").textContent = message || "Something went wrong.";
+  if (logText) {
+    $("error-log").hidden = false;
+    $("error-log").textContent = logText;
+  } else {
+    $("error-log").hidden = true;
+    $("error-log").textContent = "";
+  }
+  $("error-box").scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+
+function clearError() {
+  $("error-box").hidden = true;
+  $("error-msg").textContent = "";
+  $("error-log").textContent = "";
+}
+
+async function post(url, body) {
+  const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  let d = {};
+  try { d = await r.json(); } catch (e) { /* non-JSON error body */ }
+  if (!r.ok) {
+    const err = new Error(d.error || ("Request failed (" + r.status + ")"));
+    err.log = d.log || "";
+    throw err;
+  }
+  return d;
+}
+
+$("btn-copy-log").onclick = async () => {
+  const text = $("error-log").textContent || $("error-msg").textContent;
+  try { await navigator.clipboard.writeText(text); $("btn-copy-log").textContent = "Copied"; }
+  catch (e) { $("btn-copy-log").textContent = "Copy failed"; }
+  setTimeout(() => { $("btn-copy-log").textContent = "Copy log"; }, 2000);
+};
+
+$("btn-research").onclick = async () => {
+  const title = $("title").value.trim();
+  if (!title) { showError("Type a title first."); return; }
+  clearError();
+  setStep("research");
+  setBusy($("btn-research"), true, "Researching…");
+  $("status").textContent = "Researching — finding the problem → fix chain. This can take a minute.";
+  try {
+    const d = await post("/api/research", {title});
+    slug = d.slug;
+    $("basic-problem").textContent = d.research.basic_problem || "";
+    $("chain").innerHTML = (d.research.chain || []).map((c, i) =>
+      `<li class="chain-step">
+         <span class="chain-num">${c.step ?? i + 1}</span>
+         <div>
+           <p class="chain-problem">${esc(c.problem || "")}</p>
+           <p><span class="chain-key">Fix:</span> ${esc(c.fix || "")}</p>
+           ${c.result ? `<p><span class="chain-key">Result:</span> ${esc(c.result)}</p>` : ""}
+           ${c.new_problem ? `<p class="chain-new"><span class="chain-key">New problem:</span> ${esc(c.new_problem)}</p>` : ""}
+         </div>
+       </li>`).join("");
+    const facts = d.research.facts || [];
+    $("facts-wrap").hidden = facts.length === 0;
+    $("facts").innerHTML = facts.map(f => `<li>${esc(f)}</li>`).join("");
+    $("research-card").hidden = false;
+    $("btn-script").disabled = false;
+    setStep("script");
+    $("status").textContent = "Research done. Check the chain above, then click Make script.";
+  } catch (e) {
+    showError(e.message, e.log);
+    $("status").textContent = "Research failed — see the error and log above.";
+  } finally {
+    setBusy($("btn-research"), false);
+  }
+};
+
+$("btn-script").onclick = async () => {
+  if (!slug) { showError("Do research first."); return; }
+  clearError();
+  setStep("script");
+  setBusy($("btn-script"), true, "Writing script…");
+  $("status").textContent = "Writing the 7-scene script… please wait.";
+  try {
+    const d = await post("/api/script", {slug});
+    const scenes = d.script.scenes || [];
+    const total = d.script.total_seconds || scenes.reduce((a, s) => a + (s.duration_sec || 0), 0);
+    $("script-meta").textContent = scenes.length + " scenes · ~" + total + " seconds";
+    $("scenes").innerHTML = scenes.map(s =>
+      `<article class="scene">
+         <div class="scene-head">
+           <span class="scene-num">Scene ${s.scene ?? "?"}</span>
+           <span class="scene-duration">${s.duration_sec ?? "?"}s</span>
+           <span class="scene-keyword">${esc(s.on_screen_text || "")}</span>
+         </div>
+         <p class="scene-narration">${esc(s.narration || "")}</p>
+         <p class="scene-visual"><span class="field-label">Visual</span>${esc(s.visual || "")}</p>
+         ${s.camera ? `<p class="scene-camera"><span class="field-label">Camera</span>${esc(s.camera)}</p>` : ""}
+       </article>`).join("");
+    $("script-card").hidden = false;
+    $("btn-plan").disabled = false;
+    setStep("plan");
+    $("status").textContent = "Script done. Read it above, then click Make plan — the fixed step before anything is built.";
+  } catch (e) {
+    showError(e.message, e.log);
+    $("status").textContent = "Script failed — see the error and log above.";
+  } finally {
+    setBusy($("btn-script"), false);
+  }
+};
+
+const VIDEO_STEPS = ["plan", "voice", "blender", "render", "combine"];
+
+$("btn-plan").onclick = async () => {
+  if (!slug) { showError("Do research + script first."); return; }
+  clearError();
+  setStep("plan");
+  setBusy($("btn-plan"), true, "Making plan…");
+  $("status").textContent = "Making the plan — format, what shows up per scene, real-world reference, 8 look steps. No key needed.";
+  try {
+    const d = await post("/api/plan", {slug});
+    const plan = d.plan;
+    const scenes = plan.scenes || [];
+    const f = plan.format || {};
+    $("plan-meta").textContent = scenes.length + " scenes · " + (f.resolution || "") + " · " + (f.fps || "") + " fps · " + (f.engine || "");
+    $("plan-format").textContent = "Format: " + (f.style || "") + " — " + (f.arc || "");
+    $("plan-scenes").innerHTML = scenes.map(s => {
+      const look = s.look || {};
+      const lookHtml = Object.entries(look).map(([k, v]) =>
+        `<li><span class="field-label">${esc(k.replace(/^\d+_/, ""))}</span>${esc(v)}</li>`).join("");
+      return `<article class="scene">
+         <div class="scene-head">
+           <span class="scene-num">Scene ${s.scene ?? "?"}</span>
+           <span class="scene-duration">${s.duration_sec ?? "?"}s</span>
+           <span class="scene-keyword">${esc(s.on_screen_text || "")}</span>
+         </div>
+         <p class="scene-visual"><span class="field-label">Shows up</span>${esc((s.shows_up || []).join(", "))}</p>
+         <p class="scene-visual"><span class="field-label">Moves</span>${esc(s.moves || "")}</p>
+         <p class="scene-camera"><span class="field-label">Camera</span>${esc(s.camera || "")}</p>
+         <p class="scene-visual"><span class="field-label">Reference — check first</span>${esc(s.reference?.query || "")} · setting: ${esc(s.reference?.setting_query || "")} (${esc(s.reference?.status || "unchecked")})</p>
+         <ul class="facts">${lookHtml}</ul>
+       </article>`;
+    }).join("");
+    $("plan-card").hidden = false;
+    $("btn-video").disabled = false;
+    setStep("video");
+    $("status").textContent = "Plan done. Check each scene's reference and look steps above, then click Make video.";
+  } catch (e) {
+    showError(e.message, e.log);
+    $("status").textContent = "Plan failed — see the error and log above.";
+  } finally {
+    setBusy($("btn-plan"), false);
+  }
+};
+function videoProgress(step, status) {
+  const idx = VIDEO_STEPS.indexOf(step);
+  if (status === "done") return 100;
+  if (idx < 0) return 5;
+  return Math.round(((idx + 0.5) / VIDEO_STEPS.length) * 100);
+}
+
+$("btn-video").onclick = async () => {
+  if (!slug) { showError("Do research + script first."); return; }
+  clearError();
+  setStep("video");
+  setBusy($("btn-video"), true, "Making video…");
+  $("video-card").hidden = false;
+  $("player-wrap").hidden = true;
+  $("progress-wrap").hidden = false;
+  $("progress-bar").style.width = "5%";
+  $("video-status").textContent = "Starting — voice, then Blender, then render, then combine. This takes a while.";
+  $("log").textContent = "";
+  try {
+    await post("/api/make-video", {slug});
+  } catch (e) {
+    showError(e.message, e.log);
+    $("video-status").textContent = "Could not start the video job.";
+    setBusy($("btn-video"), false);
+    return;
+  }
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    let d;
+    try { d = await (await fetch("/api/status/" + slug)).json(); }
+    catch (e) { return; }
+    $("log").textContent = (d.log || []).join("\n") || "No log yet.";
+    $("log").scrollTop = $("log").scrollHeight;
+    $("progress-bar").style.width = videoProgress(d.step, d.status) + "%";
+    if (d.status === "done" && d.video) {
+      clearInterval(pollTimer);
+      $("player").src = "/output/" + d.video;
+      $("download").href = "/output/" + d.video;
+      $("player-wrap").hidden = false;
+      $("video-status").textContent = "Done! Watch your video below.";
+      $("status").textContent = "Done! Your video is ready.";
+      setBusy($("btn-video"), false);
+    } else if (d.status === "error") {
+      clearInterval(pollTimer);
+      $("video-status").textContent = "Video failed — see the log below.";
+      showError("Video rendering failed at step '" + (d.step || "?") + "'.",
+                (d.log || []).join("\n"));
+      setBusy($("btn-video"), false);
+    } else {
+      $("video-status").textContent = "Step: " + (d.step || "starting") + " — " + (d.status || "running") + "…";
+      $("status").textContent = "Making video… step: " + (d.step || "starting") + ".";
+    }
+  }, 3000);
+};
+
+$("btn-reset").onclick = () => {
+  if (pollTimer) clearInterval(pollTimer);
+  slug = "";
+  $("research-card").hidden = true;
+  $("script-card").hidden = true;
+  $("plan-card").hidden = true;
+  $("video-card").hidden = true;
+  $("btn-script").disabled = true;
+  $("btn-plan").disabled = true;
+  $("btn-video").disabled = true;
+  clearError();
+  setStep("research");
+  $("status").textContent = "Step 1: type a title and click Research.";
+  $("title").focus();
+};
+</script>
+</body>
+</html>

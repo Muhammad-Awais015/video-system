@@ -1,0 +1,30 @@
+# Secrets — never commit real keys (.env.example stays tracked)
+.env
+.env.*
+!.env.example
+
+# Resume / History state with your real work
+STATE.json
+
+# Generated ads, packages and other production output
+output/
+outputs/
+generated/
+*.mp4
+*.mov
+*.webm
+*.gif
+# …but keep any media that is part of the project itself:
+!project/**/projects/**/*.gif
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

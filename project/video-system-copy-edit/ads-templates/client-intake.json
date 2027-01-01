@@ -1,0 +1,16 @@
+{
+  "product": {"name": "", "flavour": "", "packaging": "bottle|can|glass", "size": "", "photos": ["front", "side", "label_closeup"]},
+  "brand_assets": {"logo": "", "label_design": "", "colours": [], "font": "", "tagline": ""},
+  "goal": {"viewer_action": "buy|remember|visit|order", "offer": ""},
+  "audience": {"who": "", "city_country": "", "language": ""},
+  "platform": {"where": "reel|tiktok|youtube|tv", "format": "9:16|1:1|16:9", "duration_seconds": 12},
+  "style": {"reference_ads": [], "liked": "", "not_wanted": ""},
+  "message_one_line": "",
+  "voice_text_music": {
+    "voiceover_or_text_only": "",
+    "language": "",
+    "music_mood": "",
+    "if_user_has_none": "system makes ad with suitable original music, and suitable voiceover if needed"
+  },
+  "use": "posting|shop_screen|test"
+}

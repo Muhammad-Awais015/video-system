@@ -1,0 +1,7 @@
+openai>=1.40
+edge-tts>=6.1
+python-dotenv>=1.0
+requests>=2.31
+flask>=3.0
+# Optional, only if you use TTS_ENGINE=piper (voice fallback, see README):
+# piper-tts>=2.0

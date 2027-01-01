@@ -1,0 +1,37 @@
+[
+  {
+    "scene": 1,
+    "duration_sec": 13.89,
+    "file": "audio/scene-01.mp3"
+  },
+  {
+    "scene": 2,
+    "duration_sec": 13.94,
+    "file": "audio/scene-02.mp3"
+  },
+  {
+    "scene": 3,
+    "duration_sec": 12.57,
+    "file": "audio/scene-03.mp3"
+  },
+  {
+    "scene": 4,
+    "duration_sec": 14.27,
+    "file": "audio/scene-04.mp3"
+  },
+  {
+    "scene": 5,
+    "duration_sec": 13.96,
+    "file": "audio/scene-05.mp3"
+  },
+  {
+    "scene": 6,
+    "duration_sec": 17.37,
+    "file": "audio/scene-06.mp3"
+  },
+  {
+    "scene": 7,
+    "duration_sec": 19.49,
+    "file": "audio/scene-07.mp3"
+  }
+]

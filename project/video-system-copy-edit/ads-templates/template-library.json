@@ -1,0 +1,137 @@
+{
+  "idea": "Template = structure/camera/lighting/motion/text/music timing. User picks template, system replaces product model/label/colours/logo/text/music.",
+  "templates": [
+    {
+      "id": 1,
+      "category": "drink",
+      "name": "Cinematic bottle+glass",
+      "reference": "https://youtu.be/ungVekxD7ys?si=zQl-I4IdyWSaJYnu",
+      "structure": "reveal spin, glass ice, macro droplets, hero",
+      "production_gate": "needs_real_human_for_promotion",
+      "gate_note": "Pure CGI only if one still passes professional approval; promotion version needs real drinking moment"
+    },
+    {
+      "id": 2,
+      "category": "drink",
+      "name": "Beverage splash/pour/ice",
+      "reference": "https://jo.learncafe.com/courses/beverage-and-food-ads-blender-tutorial-20260325120308",
+      "structure": "splash, pour, rotating ice, bubbles",
+      "production_gate": "needs_real_human_for_promotion",
+      "gate_note": "Liquid splash/pour is the hard part; still gate first, real footage for sip/reaction"
+    },
+    {
+      "id": 3,
+      "category": "drink",
+      "name": "Agency beverage typography",
+      "reference": "https://medium.com/@joytxis/how-to-create-agency-grade-3d-beverage-ads-in-minutes-using-canva-free-blender-c3ef271192b1",
+      "structure": "condensation, splash, ice, bold type CTA",
+      "production_gate": "needs_real_human_for_promotion",
+      "gate_note": "Typography can be Blender, condensation/splash and drinking moment cannot be faked with basic shapes"
+    },
+    {
+      "id": 4,
+      "category": "shoes",
+      "name": "Animated shoe commercials",
+      "reference": "https://stormystudio.com/animated-shoe-commercials/",
+      "structure": "dynamic orbit, effects journey, hero",
+      "production_gate": "blender_possible_product_only",
+      "gate_note": "Works product-only with a good shoe model/materials; worn/running shots need real footage"
+    },
+    {
+      "id": 5,
+      "category": "shoes",
+      "name": "Shoe motion design",
+      "reference": "https://schoolofmotion.com/blog/motion-design-inspiration-shoe-advertising",
+      "structure": "simulation, cloth/particles, logo reveal",
+      "production_gate": "blender_possible_still_gate",
+      "gate_note": "Cloth/particle simulation must pass one still/short test before full render"
+    },
+    {
+      "id": 6,
+      "category": "shoes",
+      "name": "Exploded shoe layers",
+      "reference": "https://www.instagram.com/reel/DHBN8IkyxTf/",
+      "structure": "hover, layers separate, reassemble",
+      "production_gate": "blender_safe",
+      "gate_note": "Exploded layers are mechanical product motion - a Blender strength, no human or liquid needed"
+    },
+    {
+      "id": 7,
+      "category": "shoes",
+      "name": "Shoe tech X-ray exploded",
+      "reference": "https://www.instagram.com/reel/DeQERw-E95U/",
+      "structure": "sole macro, rotate, X-ray tech labels, exploded, hero",
+      "production_gate": "blender_safe",
+      "gate_note": "X-ray/exploded tech view is mechanical product motion - a Blender strength"
+    },
+    {
+      "id": 8,
+      "category": "perfume_watch_tech",
+      "name": "3D product animation portfolio",
+      "reference": "https://www.lobo-visuals.com/product-animation",
+      "structure": "launch film, turntable, exploded, feature callouts",
+      "production_gate": "blender_possible_still_gate",
+      "gate_note": "Turntable/exploded/callouts suit Blender; glass/metal realism must pass still gate"
+    },
+    {
+      "id": 9,
+      "category": "perfume_watch_tech",
+      "name": "Perfume drink watch reel",
+      "reference": "https://www.instagram.com/reel/DQYa9BtgoU-/",
+      "structure": "rotate, splash, macro, logo reveal",
+      "production_gate": "mixed_still_gate",
+      "gate_note": "Perfume/watch parts product-only; drink splash part follows drink gate"
+    },
+    {
+      "id": 10,
+      "category": "perfume",
+      "name": "Luxury perfume commercial",
+      "reference": "https://www.instagram.com/reel/DSARoQkjDdf/",
+      "structure": "golden sphere, colour variants, cosmic luxury, orbit",
+      "production_gate": "blender_possible_still_gate",
+      "gate_note": "Luxury product-only orbit suits Blender if glass/gold materials pass still gate"
+    },
+    {
+      "id": 11,
+      "category": "app",
+      "name": "Spotify poster color-block stack",
+      "reference": "user reference video",
+      "structure": "playlist stack, album slide, now playing, mosaic, logo",
+      "production_gate": "blender_safe",
+      "gate_note": "App/poster motion needs no photoreal human or liquid - safest Ads Mode category"
+    },
+    {
+      "id": 12,
+      "category": "watch",
+      "name": "Dribbble watch social banner/story",
+      "reference": "https://dribbble.com/tags/watch-ads",
+      "structure": "classic premium background, product center, big type side, feature icons, sale badge",
+      "production_gate": "still_first"
+    },
+    {
+      "id": 13,
+      "category": "watch",
+      "name": "Luxury watch campaign",
+      "reference": "https://dribbble.com/tags/watch-ads",
+      "structure": "dark elegant background, macro dial, 360 orbit, specs side, hero",
+      "production_gate": "still_first"
+    },
+    {
+      "id": 14,
+      "category": "app",
+      "name": "App feature demo screen recording",
+      "reference": "Designkit/Atlabs/ReVidGen/Patternful template workflow",
+      "structure": "script first, explore app, use features on screen, big feature callouts pop, music changes",
+      "production_gate": "blender_safe"
+    },
+    {
+      "id": 15,
+      "category": "product",
+      "name": "Upload product into template",
+      "reference": "https://www.atlabs.ai/ugc-product-ads",
+      "structure": "pick template, upload product photo, matched lighting/shadows, export ratios",
+      "production_gate": "still_first"
+    }
+  ],
+  "gate_rule": "Added 2026-12-09 after Coca-Cola rejection: classify before rendering. blender_safe = proceed to plan/still. blender_possible = one professional still must pass first. needs_real_human_for_promotion = real footage for people, Blender only for product inserts."
+}

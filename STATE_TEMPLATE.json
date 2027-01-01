@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "current_job": {
+    "product": "",
+    "mode": "manual|script|reference",
+    "stage": "intake|script_writing|awaiting_approval|approved|generating|package|done",
+    "script": "",
+    "script_version": 1,
+    "script_status": "draft|improved|rewritten|approved",
+    "titles": [],
+    "tags": [],
+    "generation_step_done": "",
+    "generation_step_next": "",
+    "output_paths": []
+  },
+  "history": [
+    {"name": "", "date": "", "video_path": "", "package_path": ""}
+  ]
+}

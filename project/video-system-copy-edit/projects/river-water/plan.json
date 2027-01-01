@@ -1,0 +1,251 @@
+{
+  "title": "How Farmers Lifted River Water to Their Fields",
+  "total_seconds": 85,
+  "format": {
+    "resolution": "720x720",
+    "fps": 24,
+    "engine": "Eevee",
+    "style": "textured miniature diorama, warm sun, blue sky",
+    "arc": "ordinary object -> problem -> fix -> new problem -> final system in the title"
+  },
+  "scenes": [
+    {
+      "scene": 1,
+      "duration_sec": 12,
+      "on_screen_text": "Let it flow.",
+      "narration": "You dig a gap in the riverbank, and the water flows down on its own. It spreads across the fields below and soaks into the soil. No carrying. No effort. But what if your field sits higher than the river?",
+      "shows_up": [
+        "river",
+        "riverbank",
+        "gap in bank",
+        "water channel",
+        "low fields",
+        "high field",
+        "small figure",
+        "dirt ground",
+        "blue sky"
+      ],
+      "moves": "figure digs the gap, water flows down the channel and spreads across the low fields",
+      "camera": "wide side view, river on the left, low fields on the right",
+      "reference": {
+        "query": "riverbank irrigation ditch water flowing to fields",
+        "setting_query": "riverbank farmland irrigation channel real photo",
+        "status": "unchecked",
+        "note": "CHECK FIRST: look at a real photo / video frame for this query and note shape, colour, proportions. Visual guidance only \u2014 never download a 3D model. Tick status to 'checked' in plan.json after checking."
+      },
+      "look": {
+        "1_model": "Real shapes, 0 downloaded models: simple Blender primitive shape for 'river', built from the script's visual; simple Blender primitive shape for 'riverbank', built from the script's visual; simple Blender primitive shape for 'gap in bank', built from the script's visual; simple Blender primitive shape for 'water channel', built from the script's visual; simple Blender primitive shape for 'low fields', built from the script's visual; simple Blender primitive shape for 'high field', built from the script's visual; simple Blender primitive shape for 'small figure', built from the script's visual.",
+        "2_base_colour": "One flat colour per object: one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first.",
+        "3_texture": "Procedural Noise / Voronoi in Blender (materials.py): procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference.",
+        "4_shading": "Wet, shiny or dull per object: roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface).",
+        "5_lighting": "warm sun + cool sky fill; bright sun glints on the water",
+        "6_fog_atmosphere": "Light dust haze over the fields so the sun is visible; world sky blue, strength 0.6.",
+        "7_effects": "water stream flows down the channel and spreads over the low fields; small splash where the gap is dug",
+        "8_post_processing": "Blender compositor: Glare on sunlit water, ColorBalance for contrast; film grain via ffmpeg noise at combine time if the compositor pass is skipped."
+      }
+    },
+    {
+      "scene": 2,
+      "duration_sec": 12,
+      "on_screen_text": "By hand.",
+      "narration": "The higher fields stay dry. So you carry the water yourself \u2014 bucket after bucket, up the slope, back down again. All day long. It is tiring, and so very slow. There has to be a better way \u2014 but what?",
+      "shows_up": [
+        "river",
+        "slope",
+        "high field",
+        "wooden bucket",
+        "small figure",
+        "dirt ground",
+        "blue sky"
+      ],
+      "moves": "figure climbs the slope with a bucket, pours it out, walks back down empty-handed, repeats",
+      "camera": "side view following the figure up and down the slope",
+      "reference": {
+        "query": "farmer carrying water bucket uphill field",
+        "setting_query": "farmer carrying water bucket up slope farmland",
+        "status": "unchecked",
+        "note": "CHECK FIRST: look at a real photo / video frame for this query and note shape, colour, proportions. Visual guidance only \u2014 never download a 3D model. Tick status to 'checked' in plan.json after checking."
+      },
+      "look": {
+        "1_model": "Real shapes, 0 downloaded models: simple Blender primitive shape for 'river', built from the script's visual; simple Blender primitive shape for 'slope', built from the script's visual; simple Blender primitive shape for 'high field', built from the script's visual; simple Blender primitive shape for 'wooden bucket', built from the script's visual; simple Blender primitive shape for 'small figure', built from the script's visual.",
+        "2_base_colour": "One flat colour per object: one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first.",
+        "3_texture": "Procedural Noise / Voronoi in Blender (materials.py): procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference.",
+        "4_shading": "Wet, shiny or dull per object: roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface).",
+        "5_lighting": "warm sun + cool fill; long shadow of the figure on the slope",
+        "6_fog_atmosphere": "Light dust haze over the fields so the sun is visible; world sky blue, strength 0.6.",
+        "7_effects": "figure climbs the slope with the bucket, pours it out, walks back down; small dust puff on each footstep",
+        "8_post_processing": "Blender compositor: Glare on sunlit water, ColorBalance for contrast; film grain via ffmpeg noise at combine time if the compositor pass is skipped."
+      }
+    },
+    {
+      "scene": 3,
+      "duration_sec": 12,
+      "on_screen_text": "A wooden trough.",
+      "narration": "Being clever, you build a wooden trough from the river to the higher field. You tie a bucket to a rope and pull it up along the trough. No more climbing the slope. But one bucket \u2014 is that fast enough?",
+      "shows_up": [
+        "river",
+        "wooden trough",
+        "rope",
+        "wooden bucket",
+        "high field",
+        "small figure",
+        "dirt ground",
+        "blue sky"
+      ],
+      "moves": "bucket slides up along the trough on the rope, tips its water into the field, slides back down empty",
+      "camera": "side view along the trough, river low left, field high right",
+      "reference": {
+        "query": "wooden water trough irrigation channel",
+        "setting_query": "wooden trough channel river to field",
+        "status": "unchecked",
+        "note": "CHECK FIRST: look at a real photo / video frame for this query and note shape, colour, proportions. Visual guidance only \u2014 never download a 3D model. Tick status to 'checked' in plan.json after checking."
+      },
+      "look": {
+        "1_model": "Real shapes, 0 downloaded models: simple Blender primitive shape for 'river', built from the script's visual; simple Blender primitive shape for 'wooden trough', built from the script's visual; simple Blender primitive shape for 'rope', built from the script's visual; simple Blender primitive shape for 'wooden bucket', built from the script's visual; simple Blender primitive shape for 'high field', built from the script's visual; simple Blender primitive shape for 'small figure', built from the script's visual.",
+        "2_base_colour": "One flat colour per object: one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first.",
+        "3_texture": "Procedural Noise / Voronoi in Blender (materials.py): procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference.",
+        "4_shading": "Wet, shiny or dull per object: roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface).",
+        "5_lighting": "warm sun + cool fill; sun glints on the wet trough wood",
+        "6_fog_atmosphere": "Light dust haze over the fields so the sun is visible; world sky blue, strength 0.6.",
+        "7_effects": "bucket slides up the trough on the rope, tips its water into the field, slides back down empty",
+        "8_post_processing": "Blender compositor: Glare on sunlit water, ColorBalance for contrast; film grain via ffmpeg noise at combine time if the compositor pass is skipped."
+      }
+    },
+    {
+      "scene": 4,
+      "duration_sec": 12,
+      "on_screen_text": "Too heavy.",
+      "narration": "So you add several buckets to the rope \u2014 much more water at once. It works, until the buckets are full. Now they are heavy. So heavy even the strongest person is exhausted. How do you lift all that weight?",
+      "shows_up": [
+        "wooden trough",
+        "rope",
+        "wooden buckets",
+        "high field",
+        "small figure",
+        "dirt ground",
+        "blue sky"
+      ],
+      "moves": "several full buckets move slowly up the trough as the figure strains on the rope",
+      "camera": "close-up on the straining figure and the heavy buckets, then wide",
+      "reference": {
+        "query": "wooden buckets rope hauling water uphill",
+        "setting_query": "several wooden buckets on rope trough",
+        "status": "unchecked",
+        "note": "CHECK FIRST: look at a real photo / video frame for this query and note shape, colour, proportions. Visual guidance only \u2014 never download a 3D model. Tick status to 'checked' in plan.json after checking."
+      },
+      "look": {
+        "1_model": "Real shapes, 0 downloaded models: simple Blender primitive shape for 'wooden trough', built from the script's visual; simple Blender primitive shape for 'rope', built from the script's visual; simple Blender primitive shape for 'wooden buckets', built from the script's visual; simple Blender primitive shape for 'high field', built from the script's visual; simple Blender primitive shape for 'small figure', built from the script's visual.",
+        "2_base_colour": "One flat colour per object: one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first.",
+        "3_texture": "Procedural Noise / Voronoi in Blender (materials.py): procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference.",
+        "4_shading": "Wet, shiny or dull per object: roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface).",
+        "5_lighting": "warm sun + cool fill; buckets catch a bright edge highlight",
+        "6_fog_atmosphere": "Light dust haze over the fields so the sun is visible; world sky blue, strength 0.6.",
+        "7_effects": "full buckets creep slowly uphill; rope sags under the weight; figure strains",
+        "8_post_processing": "Blender compositor: Glare on sunlit water, ColorBalance for contrast; film grain via ffmpeg noise at combine time if the compositor pass is skipped."
+      }
+    },
+    {
+      "scene": 5,
+      "duration_sec": 12,
+      "on_screen_text": "Wheels from wells.",
+      "narration": "Then you get an idea from the pulley systems used on wells. A large wheel at the top of the embankment, another wheel near the river. Together they lift the water up. But the bulky buckets keep getting stuck \u2014 what now?",
+      "shows_up": [
+        "large pulley wheel",
+        "small pulley wheel",
+        "rope",
+        "wooden buckets",
+        "wooden trough",
+        "embankment",
+        "small figure",
+        "dirt ground",
+        "blue sky"
+      ],
+      "moves": "wheels turn, rope runs over them, buckets rise \u2014 then one bucket wedges and sticks in the trough",
+      "camera": "wide view of both wheels and the rope loop, then close-up on the jammed bucket",
+      "reference": {
+        "query": "wooden pulley wheel well lifting water",
+        "setting_query": "wooden pulley wheels embankment river",
+        "status": "unchecked",
+        "note": "CHECK FIRST: look at a real photo / video frame for this query and note shape, colour, proportions. Visual guidance only \u2014 never download a 3D model. Tick status to 'checked' in plan.json after checking."
+      },
+      "look": {
+        "1_model": "Real shapes, 0 downloaded models: simple Blender primitive shape for 'large pulley wheel', built from the script's visual; simple Blender primitive shape for 'small pulley wheel', built from the script's visual; simple Blender primitive shape for 'rope', built from the script's visual; simple Blender primitive shape for 'wooden buckets', built from the script's visual; simple Blender primitive shape for 'wooden trough', built from the script's visual; simple Blender primitive shape for 'embankment', built from the script's visual; simple Blender primitive shape for 'small figure', built from the script's visual.",
+        "2_base_colour": "One flat colour per object: one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first.",
+        "3_texture": "Procedural Noise / Voronoi in Blender (materials.py): procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference.",
+        "4_shading": "Wet, shiny or dull per object: roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface).",
+        "5_lighting": "warm sun + cool fill; wheels catch bright edge highlights",
+        "6_fog_atmosphere": "Light dust haze over the fields so the sun is visible; world sky blue, strength 0.6.",
+        "7_effects": "wheels turn, rope runs over them; one bulky bucket wedges and jams with a small dust puff",
+        "8_post_processing": "Blender compositor: Glare on sunlit water, ColorBalance for contrast; film grain via ffmpeg noise at combine time if the compositor pass is skipped."
+      }
+    },
+    {
+      "scene": 6,
+      "duration_sec": 12,
+      "on_screen_text": "The chain pump.",
+      "narration": "You swap the heavy buckets for lightweight bamboo tubes. Turn the wheel, and the rope loops round and round, carrying the tubes uphill. Each one pours its water at the top. This is the traditional chain pump. But it still needs your hands \u2014 and your back aches.",
+      "shows_up": [
+        "pulley wheel",
+        "rope loop",
+        "bamboo tubes",
+        "wooden trough",
+        "high field",
+        "small figure",
+        "dirt ground",
+        "blue sky"
+      ],
+      "moves": "wheel turns, rope loop carries bamboo tubes uphill, each tube tips and pours water into the field at the top",
+      "camera": "side view of the rope loop, tubes climbing and tipping at the top",
+      "reference": {
+        "query": "ancient chain pump bamboo tubes irrigation",
+        "setting_query": "traditional chain pump bamboo tubes",
+        "status": "unchecked",
+        "note": "CHECK FIRST: look at a real photo / video frame for this query and note shape, colour, proportions. Visual guidance only \u2014 never download a 3D model. Tick status to 'checked' in plan.json after checking."
+      },
+      "look": {
+        "1_model": "Real shapes, 0 downloaded models: simple Blender primitive shape for 'pulley wheel', built from the script's visual; simple Blender primitive shape for 'rope loop', built from the script's visual; simple Blender primitive shape for 'bamboo tubes', built from the script's visual; simple Blender primitive shape for 'wooden trough', built from the script's visual; simple Blender primitive shape for 'high field', built from the script's visual; simple Blender primitive shape for 'small figure', built from the script's visual.",
+        "2_base_colour": "One flat colour per object: one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first.",
+        "3_texture": "Procedural Noise / Voronoi in Blender (materials.py): procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference.",
+        "4_shading": "Wet, shiny or dull per object: roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface).",
+        "5_lighting": "warm sun + cool fill; water glints as the tubes tip at the top",
+        "6_fog_atmosphere": "Light dust haze over the fields so the sun is visible; world sky blue, strength 0.6.",
+        "7_effects": "rope loop carries bamboo tubes uphill; each tube tips and pours water into the field",
+        "8_post_processing": "Blender compositor: Glare on sunlit water, ColorBalance for contrast; film grain via ffmpeg noise at combine time if the compositor pass is skipped."
+      }
+    },
+    {
+      "scene": 7,
+      "duration_sec": 13,
+      "on_screen_text": "THE WATERWHEEL CHAIN PUMP",
+      "narration": "Look at the river itself. You build a huge wooden wheel in the middle of the stream, bamboo tubes angled around its rim, a channel beside it. The flowing water turns the wheel, lifting water day and night, with no human labour. Congratulations \u2014 you have just invented the waterwheel chain pump.",
+      "shows_up": [
+        "river",
+        "huge waterwheel",
+        "bamboo tubes",
+        "water channel",
+        "fields",
+        "small figure watching",
+        "dirt ground",
+        "blue sky"
+      ],
+      "moves": "waterwheel turns continuously in the stream, bamboo tubes scoop and lift water into the channel, water flows to the fields",
+      "camera": "wide hero shot of the waterwheel in the stream, then slow pull-back to the fields",
+      "reference": {
+        "query": "waterwheel chain pump irrigation river",
+        "setting_query": "wooden waterwheel in stream irrigation",
+        "status": "unchecked",
+        "note": "CHECK FIRST: look at a real photo / video frame for this query and note shape, colour, proportions. Visual guidance only \u2014 never download a 3D model. Tick status to 'checked' in plan.json after checking."
+      },
+      "look": {
+        "1_model": "Real shapes, 0 downloaded models: simple Blender primitive shape for 'river', built from the script's visual; simple Blender primitive shape for 'huge waterwheel', built from the script's visual; simple Blender primitive shape for 'bamboo tubes', built from the script's visual; simple Blender primitive shape for 'water channel', built from the script's visual; simple Blender primitive shape for 'fields', built from the script's visual; simple Blender primitive shape for 'small figure watching', built from the script's visual.",
+        "2_base_colour": "One flat colour per object: one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first; one flat colour per part \u2014 check the real reference first.",
+        "3_texture": "Procedural Noise / Voronoi in Blender (materials.py): procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference; procedural Noise / Voronoi to match the real reference.",
+        "4_shading": "Wet, shiny or dull per object: roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface); roughness / metalness set from the real reference (shiny metal vs dull surface).",
+        "5_lighting": "warm sun + cool fill, wide hero shot; title light \u2014 slightly brighter sun on the waterwheel",
+        "6_fog_atmosphere": "Light dust haze over the fields so the sun is visible; world sky blue, strength 0.6.",
+        "7_effects": "waterwheel turns continuously; bamboo tubes scoop and lift water; water pours into the channel; final wide shot, title on screen",
+        "8_post_processing": "Blender compositor: Glare on sunlit water, ColorBalance for contrast; film grain via ffmpeg noise at combine time if the compositor pass is skipped."
+      }
+    }
+  ]
+}
