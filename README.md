@@ -18,6 +18,34 @@ deliverables appear on it as each step completes.
 This is the fresh distribution: History starts empty, and every ad
 package you create is added to it as production completes.
 
+## Highlights
+
+- **Complete ad package, every time** — ad film in platform cuts, loop
+  GIFs, thumbnail, headlines, caption, hashtags, call-to-action text,
+  audience and platform specifications, ready to publish.
+- **Research before production** — the real product, its claimed
+  features and comparable brand ads are studied first; the script and
+  storyboard are written and approved before anything renders.
+- **Real assets, real features** — the product's own photos, logo and
+  features shown in use, with large callouts for what cannot be shown.
+- **Motion-graphics-as-code production** — hyperframes and remotion
+  rendering, ffmpeg finishing, deterministic and repeatable output.
+- **3D, physics and cinematic shots** — blender mcp product scenes and
+  dismantle shots, three.js/react-three-fiber scenes, rapier physics,
+  theatre.js/GSAP camera choreography, postprocessing film grade.
+- **Sound designed in code** — tone.js soundtrack and effects matched to
+  the action, a different musical identity for every ad.
+- **One continuous flow** — smooth morph transitions, speed-controlled
+  motion, product-matched colours, no disconnected pieces.
+- **Three creation modes** — Manual (product photo and description),
+  Script (your own scene-wise script), Reference Ad (a reference film
+  analysed into a script), with Approve / Improve / Rewrite before
+  generation.
+- **Continue / New Package** — unfinished packages resume exactly where
+  they stopped; finished work is never repeated.
+- **Model-agnostic** — any AI agent with a computer can run the whole
+  system from this repository.
+
 ## How it runs
 
 Give this whole folder to any AI agent that has a computer. The agent:
